@@ -1,0 +1,96 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Mes Habitudes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="habits-content">
+  <!-- Message d'erreur -->
+  <div *ngIf="error" class="error-banner ion-padding">
+    <ion-icon name="alert-circle"></ion-icon>
+    {{ error }}
+  </div>
+
+  <!-- Formulaire d'ajout -->
+  <ion-card class="add-habit-card">
+    <ion-card-header>
+      <ion-card-title>Ajouter une habitude</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form (ngSubmit)="addHabit()" class="add-habit-form">
+        <ion-input
+          [(ngModel)]="newHabit"
+          name="newHabit"
+          placeholder="Entrez une nouvelle habitude"
+          class="ion-margin-bottom"
+        ></ion-input>
+        
+        <ion-select
+          [(ngModel)]="selectedCategory"
+          name="category"
+          placeholder="Catégorie"
+          class="ion-margin-bottom"
+        >
+          <ion-select-option value="sante">Santé</ion-select-option>
+          <ion-select-option value="sport">Sport</ion-select-option>
+          <ion-select-option value="apprentissage">Apprentissage</ion-select-option>
+          <ion-select-option value="productivite">Productivité</ion-select-option>
+          <ion-select-option value="autre">Autre</ion-select-option>
+        </ion-select>
+
+        <ion-button 
+          type="submit" 
+          expand="block" 
+          class="ion-margin-top"
+          [disabled]="loading"
+        >
+          <ion-icon name="add-circle" class="ion-margin-end"></ion-icon>
+          Ajouter une habitude
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Liste des habitudes -->
+  <ion-card class="habits-list-card" *ngIf="habits.length > 0">
+    <ion-card-header>
+      <ion-card-title>Vos habitudes ({{ habits.length }})</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let habit of habits" class="habit-item">
+          <ion-checkbox 
+            [(ngModel)]="habit.done" 
+            (ngModelChange)="toggleHabit(habit)"
+            slot="start"
+            [class.completed]="habit.done"
+          ></ion-checkbox>
+          <ion-label [class.completed-text]="habit.done">
+            <h3>{{ habit.name }}</h3>
+            <p *ngIf="habit.category" class="category-badge">{{ habit.category }}</p>
+          </ion-label>
+          <ion-button 
+            (click)="deleteHabit(habit)" 
+            fill="clear" 
+            color="danger"
+            slot="end"
+          >
+            <ion-icon name="trash"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Aucune habitude -->
+  <div *ngIf="habits.length === 0" class="no-habits ion-padding ion-text-center">
+    <ion-icon name="clipboard" class="empty-icon"></ion-icon>
+    <p>Aucune habitude pour le moment</p>
+    <p class="hint">Ajoutez votre première habitude pour commencer!</p>
+  </div>
+</ion-content>

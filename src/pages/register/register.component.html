@@ -1,0 +1,84 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>SmartLife - Inscription</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="auth-content">
+  <div class="auth-container">
+    <div class="logo-section">
+      <h1>Créer un compte</h1>
+      <p>Rejoignez SmartLife et transformez vos habitudes</p>
+    </div>
+
+    <ion-card class="auth-card">
+      <ion-card-header>
+        <ion-card-title>S'inscrire</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <!-- Message d'erreur -->
+        <div *ngIf="error" class="error-message ion-margin-bottom">
+          <ion-icon name="alert-circle"></ion-icon>
+          {{ error }}
+        </div>
+
+        <!-- Formulaire d'inscription -->
+        <form (ngSubmit)="register()" class="auth-form">
+          <ion-input
+            type="text"
+            [(ngModel)]="name"
+            name="name"
+            placeholder="Nom complet"
+            required
+            class="ion-margin-bottom"
+          ></ion-input>
+          <ion-input
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="Email"
+            required
+            class="ion-margin-bottom"
+          ></ion-input>
+          <ion-input
+            type="password"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Mot de passe"
+            required
+            class="ion-margin-bottom"
+          ></ion-input>
+          <ion-input
+            type="password"
+            [(ngModel)]="confirmPassword"
+            (ngModelChange)="checkPasswordMatch()"
+            name="confirmPassword"
+            placeholder="Confirmer mot de passe"
+            required
+            class="ion-margin-bottom"
+            [class.password-error]="!passwordMatch && confirmPassword.length > 0"
+          ></ion-input>
+          
+          <div *ngIf="!passwordMatch && confirmPassword.length > 0" class="password-mismatch ion-margin-bottom">
+            <small>Les mots de passe ne correspondent pas</small>
+          </div>
+
+          <ion-button 
+            type="submit" 
+            expand="block" 
+            class="ion-margin-top"
+            [disabled]="loading || !passwordMatch"
+          >
+            <span *ngIf="!loading">S'inscrire</span>
+            <span *ngIf="loading">Inscription en cours...</span>
+          </ion-button>
+        </form>
+
+        <!-- Lien connexion -->
+        <div class="signin-link ion-text-center ion-margin-top">
+          <p>Déjà un compte ? <a routerLink="/login">Se connecter</a></p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

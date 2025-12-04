@@ -1,0 +1,94 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>SmartLife - Tableau de bord</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()" fill="clear">
+        <ion-icon name="log-out"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="dashboard-content">
+  <!-- Profil utilisateur -->
+  <ion-card class="user-card">
+    <ion-card-content>
+      <div class="user-profile">
+        <div *ngIf="userPhoto" class="user-avatar">
+          <img [src]="userPhoto" [alt]="userName">
+        </div>
+        <div *ngIf="!userPhoto" class="user-avatar-placeholder">
+          <ion-icon name="person-circle"></ion-icon>
+        </div>
+        <div class="user-info">
+          <h2>Bienvenue, {{ userName }}!</h2>
+          <p>{{ userEmail }}</p>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Statistiques du jour -->
+  <ion-card class="stats-card">
+    <ion-card-header>
+      <ion-card-title>Votre progression</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">{{ todayStats.completedHabits }}/{{ todayStats.totalHabits }}</div>
+          <div class="stat-label">Habitudes réalisées</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">{{ todayStats.percentage }}%</div>
+          <div class="stat-label">Accomplissement</div>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <ion-progress-bar [value]="todayStats.percentage / 100"></ion-progress-bar>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Navigation vers les fonctionnalités -->
+  <ion-card class="features-card">
+    <ion-card-header>
+      <ion-card-title>Vos outils</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="features-grid">
+        <ion-card (click)="navigateTo('/habits')" class="feature-item clickable">
+          <ion-card-header>
+            <ion-icon name="checkmark-done-circle"></ion-icon>
+            <ion-card-title>Mes Habitudes</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p>Gérez et suivez vos habitudes quotidiennes</p>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card (click)="navigateTo('/chatbot')" class="feature-item clickable">
+          <ion-card-header>
+            <ion-icon name="chatbubbles"></ion-icon>
+            <ion-card-title>Chatbot IA</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p>Parlez avec votre assistant personnel</p>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Astuce du jour -->
+  <ion-card class="tip-card">
+    <ion-card-header>
+      <ion-icon name="bulb"></ion-icon>
+      <ion-card-title>Conseil du jour</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Les petites actions quotidiennes mènent aux grands résultats. Restez constant et la transformation suivra!</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+

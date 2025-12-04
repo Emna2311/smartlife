@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Chatbot IA</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="clearChat()">
+        <ion-icon name="trash"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="chatbot-content">
+  <!-- Chat window -->
+  <div class="chat-window ion-padding">
+    <div *ngFor="let msg of messages" [ngClass]="'message message-' + msg.from" class="message-bubble">
+      <div class="message-content">
+        {{ msg.text }}
+      </div>
+      <div class="message-time">
+        {{ msg.timestamp | date:'HH:mm' }}
+      </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div *ngIf="loading" class="message message-bot">
+      <div class="message-bubble loading">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error message -->
+  <div *ngIf="error" class="error-banner ion-padding">
+    <ion-icon name="alert-circle"></ion-icon>
+    {{ error }}
+  </div>
+
+  <!-- Message input -->
+  <ion-card class="message-input-card">
+    <ion-card-content>
+      <form (ngSubmit)="sendMessage()" class="message-form">
+        <ion-input
+          [(ngModel)]="userMessage"
+          name="message"
+          placeholder="Tapez votre message..."
+          [disabled]="loading"
+          (keyup.enter)="sendMessage()"
+        ></ion-input>
+        <ion-button 
+          type="submit" 
+          fill="clear" 
+          color="primary"
+          [disabled]="!userMessage.trim() || loading"
+        >
+          <ion-icon name="send"></ion-icon>
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
